@@ -167,13 +167,6 @@ ul{list-style:none}
 .portrait{border-radius:14px;overflow:hidden;aspect-ratio:5/6;
   background:radial-gradient(125% 85% at 50% 6%, rgba(233,184,114,.17), rgba(21,21,27,0) 64%), #14141A}
 .portrait img{width:100%;height:100%;object-fit:cover;object-position:50% 0%}
-.spec{margin-top:16px;display:grid;gap:2px}
-.spec > div{display:grid;grid-template-columns:84px 1fr;gap:14px;padding:9px 4px;border-top:1px solid var(--line-soft)}
-.spec > div:first-child{border-top:0}
-.spec dt{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--dim);padding-top:2px}
-.spec dd{font-size:13.5px;color:#D9D7D1}
-.spec dd a{color:var(--accent);border-bottom:1px solid rgba(233,184,114,.35)}
-.spec dd a:hover{border-bottom-color:var(--accent)}
 
 /* ---------- sections ---------- */
 .section{padding:112px 0;position:relative;z-index:2}
@@ -376,8 +369,7 @@ ul{list-style:none}
   .lede{font-size:16px}
   .hero-actions .btn{flex:1 1 auto}
   .hero-card{padding:12px}
-  .spec > div{grid-template-columns:76px 1fr;gap:10px}
-  .project-body,.project-lg .project-body{padding:26px 22px 28px}
+    .project-body,.project-lg .project-body{padding:26px 22px 28px}
   .project-lg .project-body{gap:0}
   .skills-grid{grid-template-columns:1fr}
   .fact-card{padding:22px}
