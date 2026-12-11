@@ -184,13 +184,21 @@ ul{list-style:none}
   overflow:hidden;transition:border-color .3s ease, transform .35s ease;
 }
 .project:hover{border-color:#33333E}
-.project-media{position:relative;overflow:hidden;background:#0E0E13}
-.project-media img{
-  width:100%;height:auto;display:block;
-  transition:transform .7s cubic-bezier(.2,.7,.2,1);
+.project-media{
+  position:relative;overflow:hidden;
+  background:radial-gradient(120% 120% at 50% 0%, #101016 0%, #07070A 70%);
+  padding:30px 30px 26px;
 }
-.project-grid .project-media{aspect-ratio:4/3}
-.project-grid .project-media img{width:100%;height:100%;object-fit:cover;object-position:center top}.project:hover .project-media img{transform:scale(1.035)}
+.project-media img{
+  width:100%;height:auto;display:block;border-radius:6px;
+  box-shadow:0 30px 60px -30px rgba(0,0,0,.95), 0 0 0 1px rgba(255,255,255,.09);
+  transition:transform .7s cubic-bezier(.2,.7,.2,1), filter .5s ease;
+}
+.project-media.is-light img{filter:brightness(.9) saturate(.95)}
+.project:hover .project-media.is-light img{filter:brightness(.99) saturate(1)}
+.project-grid .project-media{aspect-ratio:4/3;padding:14px}
+.project-grid .project-media img{width:100%;height:100%;object-fit:cover;object-position:center top}
+.project:hover .project-grid .project-media img{transform:scale(1.02)}
 .media-tag{
   font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;
   color:#6E6E7A;white-space:nowrap;
@@ -198,7 +206,7 @@ ul{list-style:none}
 .project-lg{display:block;margin-bottom:26px}
 .project-stack{display:grid;gap:26px}
 .project-lg:last-child{margin-bottom:0}
-.project-lg .project-media{aspect-ratio:1200/760}
+.project-lg .project-media{aspect-ratio:1200/760;padding:30px 30px 26px}
 .project-lg .project-media img{width:100%;height:100%;object-fit:cover;object-position:center top}
 .project-body{padding:40px}
 .project-lg .project-body{
@@ -376,6 +384,8 @@ ul{list-style:none}
   .fact-card{padding:22px}
   .contact-links{flex-direction:column;gap:12px}
   .media-tag{font-size:9px}
+  .project-media{padding:16px 16px 14px}
+  .project-grid .project-media{padding:10px}
   .project-meta{gap:6px 10px}
   .project-meta .media-tag{letter-spacing:.06em}
   .footer-inner{flex-direction:column;gap:8px}
