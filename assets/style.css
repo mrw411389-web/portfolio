@@ -439,3 +439,20 @@ ul{list-style:none}
 @media (max-width:860px){
   .training{margin-top:0}
 }
+
+/* ---------- hero without the portrait card ---------- */
+@media (min-width:861px){
+  .hero{padding:126px 0 108px}
+  .hero-grid{grid-template-columns:minmax(0,1fr);gap:0}
+  .hero-copy{max-width:780px;margin-inline:auto}
+  .hero h1{font-size:clamp(3rem,5.9vw,5.1rem);max-width:17ch}
+  .hero-bg{
+    background:
+      radial-gradient(860px 500px at 50% -12%, rgba(233,184,114,.13), transparent 64%),
+      radial-gradient(620px 420px at 88% 6%, rgba(233,184,114,.04), transparent 66%);
+  }
+}
+
+@media (max-width:860px){
+  .hero{padding-bottom:40px}
+}
