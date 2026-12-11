@@ -82,6 +82,7 @@
     var messageInput = document.getElementById('cf-message');
     var honey = document.getElementById('cf-website');
     var nextInput = document.getElementById('cf-next');
+    var watchdog = null;
     var SENT = 'Sent. It goes straight to my inbox and I will reply to the address you gave.';
 
     function say(text, kind) {
@@ -134,6 +135,24 @@
       sendBtn.disabled = true;
       sendBtn.textContent = 'Sending...';
       say('Sending...');
+
+      // The browser is now waiting on FormSubmit. If that takes too long the
+      // page looks frozen, so hand the visitor the email address instead.
+      clearTimeout(watchdog);
+      watchdog = setTimeout(function () {
+        sendBtn.disabled = false;
+        sendBtn.textContent = 'Send message';
+        say('This is taking longer than it should. Email me directly at mrw411389@gmail.com.', 'error');
+      }, 12000);
+    });
+
+    // Coming back through the back button leaves the button disabled otherwise.
+    window.addEventListener('pageshow', function (e) {
+      if (!e.persisted) return;
+      clearTimeout(watchdog);
+      sendBtn.disabled = false;
+      sendBtn.textContent = 'Send message';
+      say('');
     });
   }
 
