@@ -206,7 +206,8 @@ ul{list-style:none}
   grid-template-areas:"num num" "title list" "lede list" "chips list";
   gap:0 56px;padding:44px 44px 42px;align-items:start;
 }
-.project-meta{grid-area:num;display:flex;justify-content:space-between;align-items:baseline;gap:18px;margin-bottom:16px}
+.project-meta{grid-area:num;display:flex;justify-content:space-between;align-items:baseline;gap:8px 18px;margin-bottom:16px;flex-wrap:wrap}
+.project-meta .project-num{white-space:nowrap}
 .project-lg .project-num{margin:0}
 .project-lg h3{grid-area:title}
 .project-lg .project-lede{grid-area:lede;margin-bottom:26px}
@@ -375,6 +376,8 @@ ul{list-style:none}
   .fact-card{padding:22px}
   .contact-links{flex-direction:column;gap:12px}
   .media-tag{font-size:9px}
+  .project-meta{gap:6px 10px}
+  .project-meta .media-tag{letter-spacing:.06em}
   .footer-inner{flex-direction:column;gap:8px}
 }
 

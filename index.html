@@ -7,7 +7,7 @@
 <meta name="description" content="Amr Elhdad, full-stack developer in Egypt. PHP, Laravel and MySQL, with hand-coded front-end work in HTML, CSS and JavaScript. Fourth-year IT student.">
 <meta name="theme-color" content="#0A0A0C">
 <meta property="og:title" content="Amr Elhdad — Full-Stack PHP &amp; Laravel Developer">
-<meta property="og:description" content="PHP, Laravel and MySQL, with hand-coded front-end work. Student housing system, responsive pages and CCNA network labs.">
+<meta property="og:description" content="PHP, Laravel and MySQL, with hand-coded front-end work. A clinic system, a student housing system, responsive pages and CCNA network labs.">
 <meta property="og:type" content="website">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230A0A0C'/%3E%3Ctext x='16' y='22' font-family='Helvetica,Arial' font-size='15' font-weight='700' fill='%23E9B872' text-anchor='middle'%3EA%3C/text%3E%3C/svg%3E">
 <link rel="preload" href="assets/inter-400.woff2" as="font" type="font/woff2" crossorigin>
@@ -86,23 +86,42 @@
     <div class="wrap">
       <div class="section-head reveal">
         <p class="eyebrow">Selected work</p>
-        <h2>Three projects, built end to end.</h2>
+        <h2>Four projects, built end to end.</h2>
         <p class="section-sub">Coursework and self-directed builds, each one mine.</p>
       </div>
 
       <article class="project project-lg reveal">
         <div class="project-media">
-          <img src="assets/project-housing.png" width="2400" height="1520" alt="Interface preview of the student housing admin dashboard, showing occupancy figures and an applications table" loading="lazy">
+          <img src="assets/project-clinic.png" width="2400" height="1520" alt="Clinic dashboard in Arabic: a sidebar of clinic sections, four counters for today's appointments, today's revenue, this month's revenue and unpaid totals, today's appointments with status pills, tomorrow's reminders with WhatsApp buttons, and a table of the services that brought in the most revenue" loading="lazy">
         </div>
         <div class="project-body">
-          <div class="project-meta"><p class="project-num mono">01 / System</p><span class="media-tag">Interface preview</span></div>
-          <h3>Student Housing Management System</h3>
-          <p class="project-lede">A management system for student accommodation: one login for students, one for the housing office, and the records in between.</p>
+          <div class="project-meta"><p class="project-num mono">01 / System</p><span class="media-tag">Interface preview · demo data</span></div>
+          <h3>Clinic Management System</h3>
+          <p class="project-lede">Appointments, patient files and invoices for a clinic, in a full Arabic right-to-left interface with three separate roles.</p>
           <ul class="project-list">
-            <li>Authentication with two roles, backed by a MySQL schema.</li>
-            <li>CRUD screens for the records the housing office works with.</li>
+            <li>Login for an administrator, a doctor and the reception desk; a doctor sees only their own appointments.</li>
+            <li>Booking taken from each doctor's own working hours, so the same slot cannot be given out twice.</li>
+            <li>Patient files with visit history, diagnoses and uploads, and invoices with printable Arabic receipts.</li>
+            <li>Dashboard for today's appointments, revenue and unpaid totals, with a WhatsApp reminder link beside each appointment.</li>
           </ul>
-          <ul class="chips"><li>PHP</li><li>Laravel</li><li>MySQL</li><li>Bootstrap</li></ul>
+          <ul class="chips"><li>PHP</li><li>Laravel</li><li>Blade</li><li>Tailwind CSS</li><li>SQLite</li></ul>
+        </div>
+      </article>
+
+      <article class="project project-lg reveal">
+        <div class="project-media">
+          <img src="assets/project-dorm.png" width="2400" height="1520" alt="Students screen of the dorm management system in Arabic: a green sidebar with rooms, students, payments, maintenance, attendance and reports, a filter bar, and a table of residents showing room, bed, barcode, card number, phone, faculty, rent and insurance status" loading="lazy">
+        </div>
+        <div class="project-body">
+          <div class="project-meta"><p class="project-num mono">02 / System</p><span class="media-tag">Interface preview · sample data</span></div>
+          <h3>Student Housing Management System</h3>
+          <p class="project-lede">The office system for a charity that houses students: who sleeps in which bed, what they have paid, and what needs fixing.</p>
+          <ul class="project-list">
+            <li>Each student registered to a bed, with the room marked empty, part full or full as beds fill and free up.</li>
+            <li>Rent, insurance and attendance recorded per resident, with a maintenance log for the building.</li>
+            <li>Barcode check-in at the door, and reports over occupancy and payments.</li>
+          </ul>
+          <ul class="chips"><li>PHP</li><li>MySQL</li><li>PDO</li><li>Bootstrap</li><li>JavaScript</li></ul>
         </div>
       </article>
 
@@ -112,7 +131,7 @@
             <img src="assets/project-frontend.png" width="2400" height="1520" alt="Interface preview of a responsive landing page at desktop and phone widths" loading="lazy">
           </div>
           <div class="project-body">
-            <div class="project-meta"><p class="project-num mono">02 / Front end</p><span class="media-tag">Interface preview</span></div>
+            <div class="project-meta"><p class="project-num mono">03 / Front end</p><span class="media-tag">Interface preview</span></div>
             <h3>Responsive Front-End Pages</h3>
             <p class="project-lede">No template and no build step: layout, type and spacing written by hand.</p>
             <ul class="project-list">
@@ -130,7 +149,7 @@
 
           </div>
           <div class="project-body">
-            <div class="project-meta"><p class="project-num mono">03 / Networking</p><span class="media-tag">Topology diagram</span></div>
+            <div class="project-meta"><p class="project-num mono">04 / Networking</p><span class="media-tag">Topology diagram</span></div>
             <h3>Network Infrastructure Simulation</h3>
             <p class="project-lede">CCNA lab work in Cisco Packet Tracer: a small campus network segmented by VLAN and routed between subnets.</p>
             <ul class="project-list">
