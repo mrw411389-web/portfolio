@@ -398,3 +398,29 @@ ul{list-style:none}
 .sent-title{font-size:clamp(2rem,5vw,3.2rem);line-height:1.1;letter-spacing:-.03em;font-weight:600;margin:22px 0 18px}
 .sent-note{color:var(--muted);font-size:17px;margin:0 0 34px;max-width:46ch}
 .sent-mail{color:var(--accent);border-bottom:1px solid rgba(233,184,114,.35)}
+
+
+/* ---------- training ---------- */
+.training{grid-column:1 / -1;margin-top:-8px}
+.training-head{margin-bottom:22px}
+.training-head h3{
+  font-size:clamp(1.3rem,2.1vw,1.6rem);letter-spacing:-.02em;font-weight:600;
+  margin:14px 0 0;line-height:1.25;
+}
+.training-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.training-card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:26px}
+.training-org{color:var(--accent);margin-bottom:10px}
+.training-card h4{font-size:18.5px;font-weight:600;letter-spacing:-.015em;margin:0 0 10px;line-height:1.35}
+.training-note{color:var(--muted);font-size:14px;line-height:1.65;margin:0 0 18px}
+.training-facts{display:grid;gap:10px;border-top:1px solid var(--line-soft);padding-top:16px;margin:0}
+.training-facts>div{display:flex;gap:14px;align-items:baseline;font-size:14px}
+.training-facts dt{
+  font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--dim);min-width:54px;
+}
+.training-facts dd{color:#C9C7C1;margin:0;line-height:1.55}
+.training-facts .grade{color:var(--accent);font-weight:600}
+@media (max-width:860px){
+  .training{margin-top:0}
+  .training-grid{grid-template-columns:1fr}
+}
