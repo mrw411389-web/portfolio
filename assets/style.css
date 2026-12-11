@@ -407,7 +407,7 @@ ul{list-style:none}
   font-size:clamp(1.3rem,2.1vw,1.6rem);letter-spacing:-.02em;font-weight:600;
   margin:14px 0 0;line-height:1.25;
 }
-.training-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;align-items:stretch}
+.training-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;align-items:stretch}
 .training-card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:26px;display:flex;flex-direction:column}
 .training-org{color:var(--accent);margin-bottom:10px}
 .training-card h4{font-size:18.5px;font-weight:600;letter-spacing:-.015em;margin:0 0 10px;line-height:1.35}
