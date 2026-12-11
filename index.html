@@ -240,7 +240,7 @@
         </div>
       </div>
 
-      <form class="contact-form reveal" id="contactForm" novalidate>
+      <form class="contact-form reveal" id="contactForm" novalidate action="https://formsubmit.co/mrw411389@gmail.com" method="POST">
         <div class="field">
           <label for="cf-name">Your name</label>
           <input id="cf-name" name="name" type="text" autocomplete="name" placeholder="How I should address you" required>
@@ -257,22 +257,17 @@
           <label for="cf-website">Website</label>
           <input id="cf-website" name="_honey" type="text" tabindex="-1" autocomplete="off">
         </div>
-        <button class="btn btn-primary" type="submit" id="cf-send">Send message</button>
-        <p class="form-status" id="cf-status" role="status" aria-live="polite"></p>
-        <p class="form-alt">Form not working? Email me at <a href="mailto:mrw411389@gmail.com">mrw411389@gmail.com</a></p>
-        <noscript><p class="form-alt">The form needs JavaScript. The email link above works without it.</p></noscript>
-      </form>
-
-      <!-- Plain form post, used only if the in-page send is blocked. -->
-      <form id="cfFallback" action="https://formsubmit.co/mrw411389@gmail.com" method="POST" hidden>
-        <input type="hidden" name="name">
-        <input type="hidden" name="email">
-        <input type="hidden" name="message">
         <input type="hidden" name="_subject" value="Portfolio message">
         <input type="hidden" name="_template" value="table">
         <input type="hidden" name="_captcha" value="false">
-        <input type="hidden" name="_next" value="sent.html">
+        <input type="hidden" id="cf-next" name="_next" value="https://mrw411389-web.github.io/portfolio/sent.html">
+        <button class="btn btn-primary" type="submit" id="cf-send">Send message</button>
+        <p class="form-status" id="cf-status" role="status" aria-live="polite"></p>
+        <p class="form-alt">Form not working? Email me at <a href="mailto:mrw411389@gmail.com">mrw411389@gmail.com</a></p>
+        <noscript><p class="form-alt">The form sends through FormSubmit. The email link above always works.</p></noscript>
       </form>
+
+      <!-- Plain form post, used only if the in-page send is blocked. -->
     </div>
   </section>
 </main>

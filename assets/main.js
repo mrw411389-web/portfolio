@@ -69,9 +69,10 @@
     }, 1200);
   }
 
-  // Contact form. Posts to FormSubmit's AJAX endpoint, which relays the message
-  // to the address in ENDPOINT. Swap ENDPOINT for the random-string alias
-  // FormSubmit sends once the address is confirmed, and the address leaves the page.
+  // Contact form. The form itself posts to FormSubmit (a free relay, no account),
+  // which forwards the message to mrw411389@gmail.com. Swap that address in the
+  // form action for the random-string alias FormSubmit issues once the address is
+  // confirmed, and the plain address leaves the page.
   var form = document.getElementById('contactForm');
   if (form) {
     var statusEl = document.getElementById('cf-status');
@@ -80,8 +81,7 @@
     var emailInput = document.getElementById('cf-email');
     var messageInput = document.getElementById('cf-message');
     var honey = document.getElementById('cf-website');
-    var fallback = document.getElementById('cfFallback');
-    var ENDPOINT = 'https://formsubmit.co/ajax/' + 'mrw411389' + '@' + 'gmail.com';
+    var nextInput = document.getElementById('cf-next');
     var SENT = 'Sent. It goes straight to my inbox and I will reply to the address you gave.';
 
     function say(text, kind) {
@@ -114,71 +114,26 @@
       return true;
     }
 
-    // FormSubmit's in-page endpoint sits behind a bot check that can refuse a
-    // scripted request. The plain form post is what the service is built for,
-    // so hand the same message to it when the in-page send is refused.
-    function sendNative(data) {
-      if (!fallback) return false;
-      fallback.querySelector('[name="name"]').value = data.name;
-      fallback.querySelector('[name="email"]').value = data.email;
-      fallback.querySelector('[name="message"]').value = data.message;
-      fallback.querySelector('[name="_subject"]').value = 'Portfolio message from ' + data.name;
-      fallback.querySelector('[name="_next"]').value =
-        location.origin + location.pathname.replace(/[^/]*$/, '') + 'sent.html';
-      fallback.submit();
-      return true;
-    }
-
+    // The form posts straight to FormSubmit, so the browser leaves for
+    // sent.html. This only checks the fields first and points the return
+    // trip at wherever the site is served from now.
     form.addEventListener('submit', function (e) {
-      e.preventDefault();
-      if (sendBtn.disabled) return;
-
-      // Honeypot: a real visitor never fills this. Pretend it worked.
       if (honey && honey.value) {
+        e.preventDefault();
         form.reset();
         say(SENT, 'sent');
         return;
       }
-      if (!validate()) return;
-
-      var data = {
-        name: nameInput.value.trim(),
-        email: emailInput.value.trim(),
-        message: messageInput.value.trim()
-      };
-      var label = sendBtn.textContent;
+      if (!validate() || sendBtn.disabled) {
+        e.preventDefault();
+        return;
+      }
+      if (nextInput) {
+        nextInput.value = location.origin + location.pathname.replace(/[^/]*$/, '') + 'sent.html';
+      }
       sendBtn.disabled = true;
       sendBtn.textContent = 'Sending...';
       say('Sending...');
-
-      fetch(ENDPOINT, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-        body: JSON.stringify({
-          name: data.name,
-          email: data.email,
-          message: data.message,
-          _replyto: data.email,
-          _subject: 'Portfolio message from ' + data.name,
-          _template: 'table'
-        })
-      }).then(function (res) {
-        return res.json().then(function (body) {
-          if (!res.ok || String(body.success) === 'false') throw new Error('rejected');
-          return body;
-        });
-      }).then(function () {
-        form.reset();
-        say(SENT, 'sent');
-        sendBtn.disabled = false;
-        sendBtn.textContent = label;
-      }).catch(function () {
-        // Blocked or offline: hand the same message to the plain form post.
-        if (sendNative(data)) return;
-        say('That did not go through. Email me directly at mrw411389@gmail.com.', 'error');
-        sendBtn.disabled = false;
-        sendBtn.textContent = label;
-      });
     });
   }
 
