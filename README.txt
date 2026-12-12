@@ -7,7 +7,6 @@ index.html            the whole page
 assets/style.css      styles
 assets/main.js        small script (mobile menu, scroll reveal)
 assets/*.woff2        fonts (Inter, Instrument Serif, JetBrains Mono)
-assets/portrait.jpg   your photo, cropped
 assets/project-*.png  the three project visuals
 
 No build step, no frameworks, no internet needed to open it. Double-click
@@ -39,5 +38,4 @@ Option B - a new site next to the old one
 Editing
 -------
 All the text lives in index.html. The email link is the mailto: at the bottom
-of the file. To swap the photo, replace assets/portrait.jpg with a portrait
-crop (5:6, around 600x720).
+of the file.
